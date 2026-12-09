@@ -326,10 +326,11 @@ document.getElementById('africains').style.display =
 document.getElementById('bibliques').style.display =
   (categorieActive === 'tous' || categorieActive === 'biblique') ? 'block' : 'none';
 
-document.getElementById('series').style.display =document.getElementById('adoration').style.display =
-  (categorieActive === 'tous' || categorieActive === 'adoration') ? 'block' : 'none';
+document.getElementById('series').style.display =
   (categorieActive === 'tous' || categorieActive === 'serie') ? 'block' : 'none';
 
+document.getElementById('adoration').style.display =
+  (categorieActive === 'tous' || categorieActive === 'adoration') ? 'block' : 'none';
 
 document.getElementById('message').textContent =
 nombre === 0 ? 'Aucun film trouvé pour cette recherche.' : '';
