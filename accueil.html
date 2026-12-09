@@ -75,10 +75,7 @@ nav{width:100%}
 <a href="#bibliques">Films bibliques</a>
 <a href="#series">Séries</a><a href="#adoration">ADORATION ET LOUANGE</a><a href="#section-favoris">❤️ Mes favoris</a>
 </nav>
-</header><div class="section" id="adoration">
-  <h2>ADORATION ET LOUANGE</h2>
-  <div class="films" id="liste-adoration"></div>
-</div>
+</header>
 
 +
 <h1>BIENVENUE DANS EPHPHATHA DRAME</h1>
@@ -103,7 +100,7 @@ nav{width:100%}
 <button class="active" data-cat="tous">Tous les films</button>
 <button data-cat="africain">Films africains</button>
 <button data-cat="biblique">Films bibliques</button>
-<button data-cat="serie">Séries</button>
+<button data-cat="serie">Séries</button><button data-cat="adoration">🙏 ADORATION ET LOUANGE</button>
 </div>
 <section class="section" id="recents">
   <h2>🆕 Films récemment ajoutés</h2>
@@ -121,6 +118,9 @@ nav{width:100%}
 <div class="section" id="bibliques">
 <h2>📖 Films bibliques</h2>
 <div class="films" id="liste-bibliques"></div>
+</div><div class="section" id="adoration">
+<h2>🙏 ADORATION ET LOUANGE</h2>
+<div class="films" id="liste-adoration"></div>
 </div>
 
 <div class="section" id="series">
@@ -173,10 +173,11 @@ function creerCarte(film){
   const titre = document.createElement('h3');
   titre.textContent = film.titre;
 
-  const categorie = document.createElement('small');
-  categorie.textContent =
+const categorie = document.createElement('small');
+categorie.textContent =
     film.categorie === 'africain' ? 'FILM AFRICAIN' :
-    film.categorie === 'biblique' ? 'FILM BIBLIQUE' : 'SÉRIE';
+    film.categorie === 'biblique' ? 'FILM BIBLIQUE' :
+    film.categorie === 'adoration' ? 'ADORATION ET LOUANGE' : 'SÉRIE';
 
   const description = document.createElement('p');
   description.textContent = film.description || 'Découvrez ce film.';
@@ -296,7 +297,8 @@ const recherche = document.getElementById('recherche').value.toLowerCase().trim(
 const groupes = {
 africain: document.getElementById('liste-africains'),
 biblique: document.getElementById('liste-bibliques'),
-serie: document.getElementById('liste-series')
+serie: document.getElementById('liste-series'),
+adoration: document.getElementById('liste-adoration')
 };
 
 Object.values(groupes).forEach(zone => zone.innerHTML = '');
@@ -324,7 +326,8 @@ document.getElementById('africains').style.display =
 document.getElementById('bibliques').style.display =
   (categorieActive === 'tous' || categorieActive === 'biblique') ? 'block' : 'none';
 
-document.getElementById('series').style.display =
+document.getElementById('series').style.display =document.getElementById('adoration').style.display =
+  (categorieActive === 'tous' || categorieActive === 'adoration') ? 'block' : 'none';
   (categorieActive === 'tous' || categorieActive === 'serie') ? 'block' : 'none';
 
 
