@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration - EPHPHATHA DRAME</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .conteneur {
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 25px;
+      background: #202020;
+      border: 1px solid #c9a227;
+      border-radius: 12px;
+    }
+    h1 {
+      color: #d4af37;
+      text-align: center;
+    }
+    p {
+      text-align: center;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin-top: 14px;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    input {
+      border: 1px solid #777;
+      background: #fff;
+      color: #111;
+    }
+    button {
+      border: none;
+      background: #d4af37;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message {
+      margin-top: 18px;
+      color: #f2d675;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="conteneur">
+    <h1>EPHPHATHA DRAME</h1>
+    <p>Administration de la plateforme</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Votre adresse e-mail" required>
+
+      <input type="password" id="password" placeholder="Votre mot de passe" required>
+
+      <button type="submit">Se connecter</button>
+    </form>
+<hr style="border:1px solid #d6aa45;margin:30px 0;">
+
+<section style="background:#202020;color:white;padding:25px;margin:25px auto;max-width:700px;border:1px solid #d6aa45;border-radius:12px;">
+  <h2 style="color:#d6aa45;text-align:center;">MES FILMS ENREGISTRÉS</h2>
+  <div id="listeFilms">Chargement des films...</div>
+</section>
+
+
+    <button type="button" id="forgot">Mot de passe oublié ?</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      'https://cvibbtbtlnslglsiijln.supabase.co',
+      'sb_publishable_wX5JKmccB05SNvUrVuYfcQ_GOEspYta'
+    );
+
+    const message = document.getElementById('message');
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      message.textContent = 'Connexion en cours...';
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) {
+        message.textContent = 'Erreur de connexion : ' + error.message;
+        return;
+      }
+
+      message.textContent = 'Connexion réussie ! Bienvenue dans EPHPHATHA DRAME.';
+    });
+
+    document.getElementById('forgot').addEventListener('click', async function() {
+      const email = document.getElementById('email').value.trim();
+
+      if (!email) {
+        message.textContent = 'Entre d’abord ton adresse e-mail.';
+        return;
+      }
+
+      message.textContent = 'Envoi en cours...';
+
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://dossaderick00-jpg.github.io/Ephphatha-drama/reset-password.html'
+      });
+
+      if (error) {
+        message.textContent = 'Erreur : ' + error.message;
+        return;
+      }
+
+      message.textContent = 'E-mail envoyé ! Consulte ta boîte Gmail.';
+    });
+  </script>
+
+<section style="background:#202020;color:white;padding:25px;margin:25px auto;max-width:600px;border:1px solid #d6aa45;border-radius:12px;">
+  <h2 style="color:#d6aa45;text-align:center;">GESTION DES FILMS</h2>
+  <form id="filmForm">
+    <label>Titre du film</label>
+    <input id="titre" type="text" required placeholder="Nom du film" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <label>Description</label>
+    <textarea id="description" placeholder="Description du film" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;"></textarea>
+
+    <label>Catégorie</label>
+    <select id="categorie" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+      <option value="">Choisir une catégorie</option>
+      <option value="africain">Films africains</option>
+      <option value="biblique">Films bibliques</option>
+      <option value="serie">Séries</option>
+    </select>
+<label>Choisir une affiche depuis l'ordinateur</label>
+<input
+  id="affiche_file"
+  type="file"
+  accept="image/png,image/jpeg,image/webp"
+  style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;"
+>
+    <label>Lien de l'affiche (facultatif)</label>
+    <input id="affiche_url" type="url" placeholder="https://..." style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <label>Lien de la vidéo (facultatif pour le moment)</label>
+    <input id="video_url" type="url" placeholder="https://..." style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <button type="submit" style="width:100%;padding:14px;background:#d6aa45;border:0;font-weight:bold;cursor:pointer;">
+      ENREGISTRER LE FILM
+    </button>
+    <p id="filmMessage"></p>
+  </form>
+</section>
+
+<script>
+document.getElementById('filmForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById('filmMessage');
+  message.textContent = 'Enregistrement en cours...';
+const fichier = document.getElementById('affiche_file').files[0];
+let afficheUrl = document.getElementById('affiche_url').value.trim() || null;
+
+if (fichier) {
+  message.textContent = 'Envoi de l’affiche en cours...';
+
+  const nomFichier = Date.now() + '-' + fichier.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  const { data: uploadData, error: uploadError } = await supabaseClient
+    .storage
+    .from('affiches-films')
+    .upload(nomFichier, fichier);
+
+  if (uploadError) {
+    message.textContent = 'Erreur affiche : ' + uploadError.message;
+    return;
+  }
+
+  const { data: urlData } = supabaseClient
+    .storage
+    .from('affiches-films')
+    .getPublicUrl(uploadData.path);
+
+  afficheUrl = urlData.publicUrl;
+}
+
+   const film = {
+  titre: document.getElementById('titre').value.trim(),
+  description: document.getElementById('description').value.trim(),
+  categorie: document.getElementById('categorie').value,
+  affiche_url: afficheUrl,
+  video_url: document.getElementById('video_url').value.trim() || null
+};
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    message.textContent = 'Ta connexion administrateur a expiré. Reconnecte-toi.';
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('films')
+    .insert([film]);
+
+  if (error) {
+    message.textContent = 'Erreur : ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Film enregistré avec succès !';
+  document.getElementById('filmForm').reset();
+});
+
+async function chargerFilms() {
+  const liste = document.getElementById('listeFilms');
+
+  liste.textContent = 'Chargement des films...';
+
+  const { data: films, error } = await supabaseClient
+    .from('films')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    liste.textContent = 'Erreur : ' + error.message;
+    return;
+  }
+
+  if (!films || films.length === 0) {
+    liste.textContent = 'Aucun film enregistré pour le moment.';
+    return;
+  }
+
+  liste.innerHTML = '';
+
+  films.forEach(film => {
+    const carte = document.createElement('div');
+
+    carte.style.cssText = 'background:#333;padding:15px;margin:12px 0;border-radius:8px;border:1px solid #d6aa45;';
+
+    const titre = document.createElement('h3');
+    titre.style.color = '#d6aa45';
+    titre.textContent = film.titre;
+
+    const categorie = document.createElement('p');
+    categorie.textContent = 'Catégorie : ' + film.categorie;
+if (film.affiche_url) {
+  const affiche = document.createElement('img');
+  affiche.src = film.affiche_url + '?v=' + Date.now();
+  affiche.alt = film.titre;
+  affiche.style.cssText = 'width:150px;height:200px;object-fit:cover;border-radius:8px;margin:10px 0;';
+  carte.appendChild(affiche);
+}
+    const description = document.createElement('p');
+    description.textContent = film.description || 'Aucune description';
+
+const boutonModifier = document.createElement('button');
+boutonModifier.textContent = 'MODIFIER';
+boutonModifier.style.cssText = 'background:#d6aa45;color:#111;padding:10px 16px;border:0;border-radius:5px;cursor:pointer;margin-right:8px;';
+
+boutonModifier.addEventListener('click', async function() {
+
+const nouveauTitre = prompt('Nouveau titre du film :', film.titre);
+if (nouveauTitre === null || !nouveauTitre.trim()) return;
+
+const nouvelleDescription = prompt('Nouvelle description :', film.description || '');
+if (nouvelleDescription === null) return;
+
+const nouveauLienVideo = prompt('Nouveau lien de la vidéo YouTube :', film.video_url || '');
+if (nouveauLienVideo === null) return;
+
+const { error } = await supabaseClient
+  .from('films')
+  .update({
+    titre: nouveauTitre.trim(),
+    description: nouvelleDescription.trim(),
+    video_url: nouveauLienVideo.trim() || null
+  })
+  .eq('id', film.id);
+
+if (error) {
+  alert('Erreur : ' + error.message);
+  return;
+}
+
+alert('Film modifié avec succès !');
+chargerFilms();
+});
+  
+
+const boutonSupprimer = document.createElement('button');
+boutonSupprimer.textContent = 'SUPPRIMER'; 
+boutonSupprimer.style.cssText = 'background:#b22222;color:white;padding:10px 16px;border:0;border-radius:5px;cursor:pointer;';
+
+boutonSupprimer.addEventListener('click', async function() {
+  if (!confirm('Veux-tu vraiment supprimer ce film ?')) return;
+
+  const { error } = await supabaseClient
+    .from('films')
+    .delete()
+    .eq('id', film.id);
+
+  if (error) {
+    alert('Erreur : ' + error.message);
+    return;
+  }
+
+  alert('Film supprimé avec succès !');
+  chargerFilms();
+});
+
+ carte.append(titre, categorie, description, boutonModifier, boutonSupprimer); 
+    liste.appendChild(carte);
+  });
+}
+
+chargerFilms();
+</script>
+</body>
+</html>
+
+   

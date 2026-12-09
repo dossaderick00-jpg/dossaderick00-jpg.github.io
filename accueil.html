@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-7193014047076083">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMP DE PRIÈRE EPHPHATHA DRAME</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#111;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #b99335}
+.logo{font-size:23px;font-weight:bold;color:#e5bd55}
+.logo span{display:block;font-size:12px;color:white;font-weight:normal;margin-top:5px}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+nav a:hover{color:#e5bd55}
+.hero{padding:65px 7%;min-height:330px;background:linear-gradient(90deg,#080808 15%,rgba(0,0,0,.65)),linear-gradient(135deg,#30220a,#080808);display:flex;align-items:center}
+.hero-content{max-width:650px}
+.hero h1{font-size:42px;color:#e5bd55;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6;color:#ddd}
+.hero button,.gold-btn{background:#d4a938;color:#111;border:0;padding:13px 22px;font-weight:bold;border-radius:5px;cursor:pointer}
+.search-area{padding:25px 5%;display:flex;gap:10px}
+.search-area input{width:100%;padding:14px;background:#191919;border:1px solid #8e702c;border-radius:5px;color:white;font-size:15px}
+.categories{padding:5px 5% 20px}
+.categories button{background:#1c1c1c;color:white;border:1px solid #705722;padding:10px 16px;margin:5px;border-radius:20px;cursor:pointer}
+.categories button.active,.categories button:hover{background:#d4a938;color:#111}
+.section{padding:15px 5% 35px}
+.section h2{color:#e5bd55;font-size:23px;border-left:4px solid #d4a938;padding-left:12px}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:20px}
+.film{background:#171717;border:1px solid #292929;border-radius:8px;overflow:hidden;transition:.2s}
+.film:hover{transform:translateY(-5px);border-color:#d4a938}
+.film img{width:100%;height:245px;object-fit:cover;background:#222}
+.film-info{padding:12px}
+.film h3{font-size:16px;margin:3px 0 8px}
+.film small{color:#d4a938}
+.film p{font-size:13px;color:#bbb;line-height:1.4;min-height:35px}
+.watch{width:100%;background:#d4a938;border:0;padding:11px;font-weight:bold;cursor:pointer;border-radius:4px}
+.watch:disabled{background:#555;color:#ddd;cursor:not-allowed}
+#message{padding:20px 5%;color:#d4a938}
+footer{text-align:center;background:#111;padding:30px 15px;color:#aaa;border-top:1px solid #705722;font-size:13px}
+footer strong{color:#d4a938}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;align-items:center;justify-content:center;padding:15px}
+.modal-box{width:100%;max-width:900px}
+.close{display:block;margin:0 0 12px auto;background:#d4a938;border:0;padding:10px 18px;font-weight:bold;cursor:pointer}
+.player{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #705722}
+.player iframe,.player video{width:100%;height:100%;border:0}
+@media(max-width:600px){
+.hero{padding:45px 6%;min-height:280px}
+.hero h1{font-size:30px}
+.films{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.film img{height:210px}
+nav{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+CAMP DE PRIÈRE EPHPHATHA DRAME
+<span>Le cinéma africain et biblique</span>
+</div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#africains">Films africains</a>
+<a href="#bibliques">Films bibliques</a>
+<a href="#series">Séries</a><a href="#section-favoris">❤️ Mes favoris</a>
+</nav>
+</header>
+
++
+<h1>BIENVENUE DANS EPHPHATHA DRAME</h1>
+<p>Découvrez des films africains, des histoires bibliques et des séries inspirantes. Le cinéma pour édifier, divertir et transformer les vies.</p>
+<button onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">DÉCOUVRIR LES FILMS</button>
+</div>
+</section>
+<section id="vedette" style="padding:30px 5%;background:#111;">
+  <h2 style="color:#e5bd55;">⭐ À LA UNE SUR EPHPHATHA DRAME</h2>
+  <div id="film-vedette" style="display:flex;gap:25px;align-items:center;flex-wrap:wrap;">
+    <p style="color:white;">Chargement du film vedette...</p>
+  </div>
+<div class="search-area">
+  <input
+    type="search"
+    id="recherche"
+    placeholder="🔎 Rechercher un film, une série, un acteur..."
+    autocomplete="off"
+  >
+</div>
+<div class="categories">
+<button class="active" data-cat="tous">Tous les films</button>
+<button data-cat="africain">Films africains</button>
+<button data-cat="biblique">Films bibliques</button>
+<button data-cat="serie">Séries</button>
+</div>
+<section class="section" id="recents">
+  <h2>🆕 Films récemment ajoutés</h2>
+  <div class="films" id="liste-recents"></div>
+</section><section class="section" id="section-favoris">
+  <h2>❤️ MES FAVORIS</h2>
+  <div class="films" id="liste-favoris"></div>
+</section>
+<div id="catalogue">
+<div class="section" id="africains">
+<h2>🎬 Films africains</h2>
+<div class="films" id="liste-africains"></div>
+</div>
+
+<div class="section" id="bibliques">
+<h2>📖 Films bibliques</h2>
+<div class="films" id="liste-bibliques"></div>
+</div>
+
+<div class="section" id="series">
+<h2>📺 Séries</h2>
+<div class="films" id="liste-series"></div>
+</div>
+</div>
+
+<div id="message">Chargement des films...</div>
+
+<div class="modal" id="lecteur">
+<div class="modal-box">
+<button class="close" onclick="fermerLecteur()">✕ FERMER</button>
+<div class="player" id="zone-video"></div>
+</div>
+</div>
+
+<footer>
+<strong>CAMP DE PRIÈRE EPHPHATHA DRAME</strong>
+<p>Le cinéma africain et biblique</p>
+<p>Lieu de la restauration des âmes</p>
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://cvibbtbtlnslglsiijln.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_wX5JKmccB05SNvUrVuYfcQ_GOEspYta';
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let tousLesFilms = [];
+let categorieActive = 'tous';
+
+function creerCarte(film){
+  const carte = document.createElement('div');
+  carte.className = 'film';
+
+  const image = document.createElement('img');
+  image.src = film.affiche_url || '';
+  image.alt = film.titre;
+  image.onerror = () => {
+    image.style.display = 'none';
+  };
+
+  const infos = document.createElement('div');
+  infos.className = 'film-info';
+
+  const titre = document.createElement('h3');
+  titre.textContent = film.titre;
+
+  const categorie = document.createElement('small');
+  categorie.textContent =
+    film.categorie === 'africain' ? 'FILM AFRICAIN' :
+    film.categorie === 'biblique' ? 'FILM BIBLIQUE' : 'SÉRIE';
+
+  const description = document.createElement('p');
+  description.textContent = film.description || 'Découvrez ce film.';
+
+  const boutonFavori = document.createElement('button');
+  const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+  boutonFavori.textContent = favoris.includes(film.id)
+    ? '⭐ Retirer des favoris'
+    : '☆ Ajouter aux favoris';
+
+  boutonFavori.style.cssText =
+    'width:100%;padding:10px;margin:8px 0;background:#292929;color:#e5bd55;border:1px solid #705722;border-radius:5px;cursor:pointer;';
+
+  boutonFavori.onclick = () => {
+    let liste = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+    if(liste.includes(film.id)){
+      liste = liste.filter(id => id !== film.id);
+    }else{
+      liste.push(film.id);
+    }
+
+    localStorage.setItem('ephphatha_favoris', JSON.stringify(liste));
+    afficherFavoris();
+    afficherFilms();
+    afficherRecents();
+  };
+
+  const bouton = document.createElement('button');
+  bouton.className = 'watch';
+  bouton.textContent = film.video_url
+    ? '▶ REGARDER LE FILM'
+    : 'VIDÉO BIENTÔT DISPONIBLE';
+  bouton.disabled = !film.video_url;
+
+  if(film.video_url){
+    bouton.onclick = () => ouvrirLecteur(film.video_url);
+  }
+
+  infos.append(titre, categorie, description, boutonFavori, bouton);
+  carte.append(image, infos);
+
+  return carte;
+}
+
+function afficherVedette(){
+  const zone = document.getElementById('film-vedette');
+  zone.innerHTML = '';
+
+  if(tousLesFilms.length === 0){
+    zone.textContent = 'Aucun film disponible.';
+    return;
+  }
+
+  const film = tousLesFilms[0];
+
+  const image = document.createElement('img');
+  image.src = film.affiche_url || '';
+  image.alt = film.titre;
+  image.style.cssText = 'width:220px;height:300px;object-fit:cover;border-radius:8px;';
+
+  const infos = document.createElement('div');
+  infos.style.cssText = 'flex:1;min-width:220px;color:white;';
+
+  const titre = document.createElement('h2');
+  titre.textContent = film.titre;
+  titre.style.color = '#e5bd55';
+
+  const description = document.createElement('p');
+  description.textContent = film.description || 'Découvrez ce film sur EPHPHATHA DRAME.';
+
+  const bouton = document.createElement('button');
+  bouton.className = 'gold-btn';
+  bouton.textContent = film.video_url ? '▶ REGARDER MAINTENANT' : 'VIDÉO BIENTÔT DISPONIBLE';
+  bouton.disabled = !film.video_url;
+
+  if(film.video_url){
+    bouton.onclick = () => ouvrirLecteur(film.video_url);
+  }
+
+  infos.append(titre, description, bouton);
+  zone.append(image, infos);
+}function afficherRecents(){
+  const zone = document.getElementById('liste-recents');
+  zone.innerHTML = '';
+
+  const derniersFilms = tousLesFilms.slice(0, 6);
+
+  derniersFilms.forEach(film => {
+    zone.appendChild(creerCarte(film));
+  });
+
+  document.getElementById('recents').style.display =
+    derniersFilms.length > 0 ? 'block' : 'none';
+}function afficherFavoris(){
+  const zone = document.getElementById('liste-favoris');
+  const section = document.getElementById('section-favoris');
+
+  zone.innerHTML = '';
+
+  const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+  const filmsFavoris = tousLesFilms.filter(film =>
+    favoris.includes(film.id)
+  );
+
+  filmsFavoris.forEach(film => {
+    zone.appendChild(creerCarte(film));
+  });
+
+  section.style.display = filmsFavoris.length > 0 ? 'block' : 'none';
+}
+function afficherFilms(){
+const recherche = document.getElementById('recherche').value.toLowerCase().trim();
+
+const groupes = {
+africain: document.getElementById('liste-africains'),
+biblique: document.getElementById('liste-bibliques'),
+serie: document.getElementById('liste-series')
+};
+
+Object.values(groupes).forEach(zone => zone.innerHTML = '');
+
+let nombre = 0;
+
+tousLesFilms.forEach(film => {
+const correspond =
+film.titre.toLowerCase().includes(recherche) ||
+(film.description || '').toLowerCase().includes(recherche);
+
+if(!correspond) return;
+if(categorieActive !== 'tous' && film.categorie !== categorieActive) return;
+
+if(groupes[film.categorie]){
+groupes[film.categorie].appendChild(creerCarte(film));
+nombre++;
+}
+});
+
+
+document.getElementById('africains').style.display =
+  (categorieActive === 'tous' || categorieActive === 'africain') ? 'block' : 'none';
+
+document.getElementById('bibliques').style.display =
+  (categorieActive === 'tous' || categorieActive === 'biblique') ? 'block' : 'none';
+
+document.getElementById('series').style.display =
+  (categorieActive === 'tous' || categorieActive === 'serie') ? 'block' : 'none';
+
+
+document.getElementById('message').textContent =
+nombre === 0 ? 'Aucun film trouvé pour cette recherche.' : '';
+}
+
+async function chargerFilms(){
+document.getElementById('message').textContent = 'Chargement des films...';
+
+const {data,error} = await supabaseClient
+.from('films')
+.select('*')
+.order('created_at',{ascending:false});
+
+if(error){
+document.getElementById('message').textContent =
+'Erreur de chargement : ' + error.message;
+return;
+}
+
+tousLesFilms = data || [];
+afficherVedette();
+afficherFilms();
+afficherRecents();
+  afficherFavoris();
+}
+
+document.getElementById('recherche').addEventListener('input',afficherFilms);
+
+document.querySelectorAll('.categories button').forEach(bouton => {
+bouton.addEventListener('click',()=>{
+document.querySelectorAll('.categories button').forEach(b => b.classList.remove('active'));
+bouton.classList.add('active');
+categorieActive = bouton.dataset.cat;
+afficherFilms();
+});
+});
+
+function ouvrirLecteur(url){
+const zone = document.getElementById('zone-video');
+zone.innerHTML = '';
+
+const videoId = trouverYoutube(url);
+
+if(videoId){
+const iframe = document.createElement('iframe');
+iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1';
+iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+iframe.allowFullscreen = true;
+zone.appendChild(iframe);
+}else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){
+const video = document.createElement('video');
+video.src = url;
+video.controls = true;
+video.autoplay = true;
+zone.appendChild(video);
+}else if(url.includes('vimeo.com')){
+const iframe = document.createElement('iframe');
+iframe.src = url.replace('vimeo.com/','player.vimeo.com/video/');
+iframe.allowFullscreen = true;
+zone.appendChild(iframe);
+}else{
+window.open(url,'_blank');
+return;
+}
+
+document.getElementById('lecteur').style.display = 'flex';
+}
+
+function trouverYoutube(url){
+try{
+const adresse = new URL(url);
+if(adresse.hostname.includes('youtu.be')){
+return adresse.pathname.substring(1);
+}
+if(adresse.hostname.includes('youtube.com')){
+if(adresse.searchParams.get('v')) return adresse.searchParams.get('v');
+const morceaux = adresse.pathname.split('/');
+if(['embed','shorts'].includes(morceaux[1])) return morceaux[2];
+}
+}catch(e){}
+return null;
+}
+
+function fermerLecteur(){
+document.getElementById('lecteur').style.display = 'none';
+document.getElementById('zone-video').innerHTML = '';
+}
+
+document.getElementById('lecteur').addEventListener('click',e=>{
+if(e.target.id === 'lecteur') fermerLecteur();
+});
+
+chargerFilms();
+</script>
+
+</body>
+</html>
