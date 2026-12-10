@@ -301,10 +301,11 @@ function afficherFilms(){
 const recherche = document.getElementById('recherche').value.toLowerCase().trim();
 
 const groupes = {
-africain: document.getElementById('liste-africains'),
-biblique: document.getElementById('liste-bibliques'),
-serie: document.getElementById('liste-series'),
-adoration: document.getElementById('liste-adoration')
+  africain: document.getElementById('liste-africains'),
+  biblique: document.getElementById('liste-bibliques'),
+  serie: document.getElementById('liste-series'),
+  adoration: document.getElementById('liste-adoration'),
+  temoignage: document.getElementById('liste-temoignages')
 };
 
 Object.values(groupes).forEach(zone => zone.innerHTML = '');
