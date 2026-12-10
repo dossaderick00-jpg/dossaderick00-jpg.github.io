@@ -180,8 +180,9 @@ const categorie = document.createElement('small');
 categorie.textContent =
     film.categorie === 'africain' ? 'FILM AFRICAIN' :
     film.categorie === 'biblique' ? 'FILM BIBLIQUE' :
-    film.categorie === 'adoration' ? 'LOUANGE ET ADORATION' :
-    'SÉRIE';
+ film.categorie === 'adoration' ? 'LOUANGE ET ADORATION' :
+film.categorie === 'temoignage' ? 'TÉMOIGNAGE DE DÉLIVRANCE' :
+'SÉRIE';
   const description = document.createElement('p');
   description.textContent = film.description || 'Découvrez ce film.';
 
