@@ -77,17 +77,21 @@ nav{width:100%}
 </nav>
 </header>
 
-+
-<h1>BIENVENUE DANS EPHPHATHA DRAME</h1>
-<p>Découvrez des films africains, des histoires bibliques et des séries inspirantes. Le cinéma pour édifier, divertir et transformer les vies.</p>
-<button onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">DÉCOUVRIR LES FILMS</button>
-</div>
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <h1>BIENVENUE DANS EPHPHATHA DRAME</h1>
+    <p>Découvrez des films africains, des histoires bibliques et des séries inspirantes. Le cinéma pour édifier, divertir et transformer les vies.</p>
+    <button onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">DÉCOUVRIR LES FILMS</button>
+  </div>
 </section>
+
 <section id="vedette" style="padding:30px 5%;background:#111;">
   <h2 style="color:#e5bd55;">⭐ À LA UNE SUR EPHPHATHA DRAME</h2>
   <div id="film-vedette" style="display:flex;gap:25px;align-items:center;flex-wrap:wrap;">
     <p style="color:white;">Chargement du film vedette...</p>
   </div>
+</section>
+
 <div class="search-area">
   <input
     type="search"
@@ -97,11 +101,13 @@ nav{width:100%}
   >
 </div>
 <div class="categories">
-<button class="active" data-cat="tous">Tous les films</button>
-<button data-cat="africain">Films africains</button>
-<button data-cat="biblique">Films bibliques</button>
-<button data-cat="serie">Séries</button><button data-cat="adoration">🙏 ADORATION ET LOUANGE</button>
-</div><button data-cat="temoignage">🙌 TÉMOIGNAGES DE DÉLIVRANCE</button>
+  <button class="active" data-cat="tous">Tous les films</button>
+  <button data-cat="africain">Films africains</button>
+  <button data-cat="biblique">Films bibliques</button>
+  <button data-cat="serie">Séries</button>
+  <button data-cat="adoration">🙏 ADORATION ET LOUANGE</button>
+  <button data-cat="temoignage">🙌 TÉMOIGNAGES DE DÉLIVRANCE</button>
+</div>
 <section class="section" id="recents">
   <h2>🆕 Films récemment ajoutés</h2>
   <div class="films" id="liste-recents"></div>
