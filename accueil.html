@@ -73,7 +73,8 @@ nav{width:100%}
 <a href="#accueil">Accueil</a>
 <a href="#africains">Films africains</a>
 <a href="#bibliques">Films bibliques</a>
-<a href="#series">Séries</a><a href="#adoration">ADORATION ET LOUANGE</a><a href="#temoignages">TÉMOIGNAGES DE DÉLIVRANCE</a><a href="#section-favoris">❤️ Mes favoris</a>
+<a href="#series">Séries</a><a href="#adoration">ADORATION ET LOUANGE</a><a href="#temoignages">TÉMOIGNAGES DE DÉLIVRANCE</a>
+  <a href="#parole">📖 SUIVEZ LA PAROLE DE DIEU</a><a href="#section-favoris">❤️ Mes favoris</a>
 </nav>
 </header>
 
@@ -107,6 +108,7 @@ nav{width:100%}
   <button data-cat="serie">Séries</button>
   <button data-cat="adoration">🙏 ADORATION ET LOUANGE</button>
   <button data-cat="temoignage">🙌 TÉMOIGNAGES DE DÉLIVRANCE</button>
+  <button data-cat="parole">📖 SUIVEZ LA PAROLE DE DIEU</button>
 </div>
 <section class="section" id="recents">
   <h2>🆕 Films récemment ajoutés</h2>
@@ -128,15 +130,23 @@ nav{width:100%}
 <h2>🙏 ADORATION ET LOUANGE</h2>
 <div class="films" id="liste-adoration"></div>
 </div>
+
 <div class="section" id="temoignages">
-<h2>🙌 TÉMOIGNAGES DE DÉLIVRANCE</h2>
-<div class="films" id="liste-temoignages"></div>
+  <h2>🙌 TÉMOIGNAGES DE DÉLIVRANCE</h2>
+  <div class="films" id="liste-temoignages"></div>
 </div>
+
+<div class="section" id="parole">
+  <h2>📖 SUIVEZ LA PAROLE DE DIEU</h2>
+  <div class="films" id="liste-parole"></div>
+</div>
+
 <div class="section" id="series">
-<h2>📺 Séries</h2>
-<div class="films" id="liste-series"></div>
+  <h2>📺 Séries</h2>
+  <div class="films" id="liste-series"></div>
 </div>
 </div>
+
 
 <div id="message">Chargement des films...</div>
 
@@ -182,22 +192,16 @@ function creerCarte(film){
   const titre = document.createElement('h3');
   titre.textContent = film.titre;
 
+
 const categorie = document.createElement('small');
 categorie.textContent =
     film.categorie === 'africain' ? 'FILM AFRICAIN' :
     film.categorie === 'biblique' ? 'FILM BIBLIQUE' :
- film.categorie === 'adoration' ? 'LOUANGE ET ADORATION' :
-film.categorie === 'temoignage' ? 'TÉMOIGNAGE DE DÉLIVRANCE' :
-'SÉRIE';
-  const description = document.createElement('p');
-  description.textContent = film.description || 'Découvrez ce film.';
+    film.categorie === 'adoration' ? 'LOUANGE ET ADORATION' :
+    film.categorie === 'temoignage' ? 'TÉMOIGNAGE DE DÉLIVRANCE' :
+    film.categorie === 'parole' ? 'ENSEIGNEMENT BIBLIQUE' :
+    'SÉRIE';
 
-  const boutonFavori = document.createElement('button');
-  const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
-
-  boutonFavori.textContent = favoris.includes(film.id)
-    ? '⭐ Retirer des favoris'
-    : '☆ Ajouter aux favoris';
 
   boutonFavori.style.cssText =
     'width:100%;padding:10px;margin:8px 0;background:#292929;color:#e5bd55;border:1px solid #705722;border-radius:5px;cursor:pointer;';
@@ -220,13 +224,16 @@ film.categorie === 'temoignage' ? 'TÉMOIGNAGE DE DÉLIVRANCE' :
 const bouton = document.createElement('button');
 bouton.className = 'watch';
 
+
 bouton.textContent = film.video_url
   ? (
       film.categorie === 'adoration'
         ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
         : film.categorie === 'temoignage'
           ? '▶ REGARDER LE TÉMOIGNAGE'
-          : '▶ REGARDER LE FILM'
+          : film.categorie === 'parole'
+            ? '▶ SUIVRE L’ENSEIGNEMENT'
+            : '▶ REGARDER LE FILM'
     )
   : 'VIDÉO BIENTÔT DISPONIBLE';
 
@@ -265,24 +272,24 @@ function afficherVedette(){
   titre.style.color = '#e5bd55';
 
   const description = document.createElement('p');
-  description.textContent = film.description || 'Découvrez ce film sur EPHPHATHA DRAME.';
+  description.textContent = film.description || 'Découvrez ce contenu sur EPHPHATHA DRAME.';
 
- 
-const bouton = document.createElement('button');
-bouton.className = 'watch';
+  const bouton = document.createElement('button');
+  bouton.className = 'watch';
 
-bouton.textContent = film.video_url
-  ? (
-      film.categorie === 'adoration'
-        ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
-        : film.categorie === 'temoignage'
-          ? '▶ REGARDER LE TÉMOIGNAGE'
-          : '▶ REGARDER LE FILM'
-    )
-  : 'VIDÉO BIENTÔT DISPONIBLE';
+  bouton.textContent = film.video_url
+    ? (
+        film.categorie === 'adoration'
+          ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
+          : film.categorie === 'temoignage'
+            ? '▶ REGARDER LE TÉMOIGNAGE'
+            : film.categorie === 'parole'
+              ? '▶ SUIVRE L’ENSEIGNEMENT'
+              : '▶ REGARDER LE FILM'
+      )
+    : 'VIDÉO BIENTÔT DISPONIBLE';
 
-bouton.disabled = !film.video_url;
-
+  bouton.disabled = !film.video_url;
 
   if(film.video_url){
     bouton.onclick = () => ouvrirLecteur(film.video_url);
@@ -290,36 +297,9 @@ bouton.disabled = !film.video_url;
 
   infos.append(titre, description, bouton);
   zone.append(image, infos);
-}function afficherRecents(){
-  const zone = document.getElementById('liste-recents');
-  zone.innerHTML = '';
-
-  const derniersFilms = tousLesFilms.slice(0, 6);
-
-  derniersFilms.forEach(film => {
-    zone.appendChild(creerCarte(film));
-  });
-
-  document.getElementById('recents').style.display =
-    derniersFilms.length > 0 ? 'block' : 'none';
-}function afficherFavoris(){
-  const zone = document.getElementById('liste-favoris');
-  const section = document.getElementById('section-favoris');
-
-  zone.innerHTML = '';
-
-  const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
-
-  const filmsFavoris = tousLesFilms.filter(film =>
-    favoris.includes(film.id)
-  );
-
-  filmsFavoris.forEach(film => {
-    zone.appendChild(creerCarte(film));
-  });
-
-  section.style.display = filmsFavoris.length > 0 ? 'block' : 'none';
 }
+
+
 function afficherFilms(){
 const recherche = document.getElementById('recherche').value.toLowerCase().trim();
 
@@ -328,8 +308,10 @@ const groupes = {
   biblique: document.getElementById('liste-bibliques'),
   serie: document.getElementById('liste-series'),
   adoration: document.getElementById('liste-adoration'),
-  temoignage: document.getElementById('liste-temoignages')
+  temoignage: document.getElementById('liste-temoignages'),
+  parole: document.getElementById('liste-parole')
 };
+
 
 Object.values(groupes).forEach(zone => zone.innerHTML = '');
 
@@ -361,6 +343,9 @@ document.getElementById('adoration').style.display =
   (categorieActive === 'tous' || categorieActive === 'adoration') ? 'block' : 'none';
 document.getElementById('temoignages').style.display =
   (categorieActive === 'tous' || categorieActive === 'temoignage') ? 'block' : 'none';
+document.getElementById('parole').style.display =
+  (categorieActive === 'tous' || categorieActive === 'parole') ? 'block' : 'none';
+
 document.getElementById('message').textContent =
 nombre === 0 ? 'Aucun film trouvé pour cette recherche.' : '';
 }
