@@ -332,7 +332,8 @@ document.getElementById('series').style.display =
 
 document.getElementById('adoration').style.display =
   (categorieActive === 'tous' || categorieActive === 'adoration') ? 'block' : 'none';
-
+document.getElementById('temoignages').style.display =
+  (categorieActive === 'tous' || categorieActive === 'temoignage') ? 'block' : 'none';
 document.getElementById('message').textContent =
 nombre === 0 ? 'Aucun film trouvé pour cette recherche.' : '';
 }
