@@ -206,13 +206,16 @@ categorie.textContent =
     afficherFilms();
     afficherRecents();
   };
+const bouton = document.createElement('button');
+bouton.className = 'watch';
 
-  const bouton = document.createElement('button');
-  bouton.className = 'watch';
-  bouton.textContent = film.video_url
-    ? '▶ REGARDER LE FILM'
-    : 'VIDÉO BIENTÔT DISPONIBLE';
-  bouton.disabled = !film.video_url;
+bouton.textContent = film.video_url
+  ? (film.categorie === 'adoration'
+      ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
+      : '▶ REGARDER LE FILM')
+  : 'VIDÉO BIENTÔT DISPONIBLE';
+
+bouton.disabled = !film.video_url;
 
   if(film.video_url){
     bouton.onclick = () => ouvrirLecteur(film.video_url);
