@@ -230,12 +230,11 @@ if(film.video_url){
   bouton.onclick = () => ouvrirLecteur(film.video_url);
 }
 
-n = document.createElement('button');
+
+const bouton = document.createElement('button');
 bouton.className = 'watch';
 
 bouton.textContent = film.video_url
-  ? (film.categorie === 'adoration'
-  bouton.textContent = film.video_url
   ? (
       film.categorie === 'adoration'
         ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
@@ -244,9 +243,12 @@ bouton.textContent = film.video_url
           : '▶ REGARDER LE FILM'
     )
   : 'VIDÉO BIENTÔT DISPONIBLE';
-  : 'VIDÉO BIENTÔT DISPONIBLE';
 
 bouton.disabled = !film.video_url;
+
+if (film.video_url) {
+  bouton.onclick = () => ouvrirLecteur(film.video_url);
+}
 
   if(film.video_url){
     bouton.onclick = () => ouvrirLecteur(film.video_url);
