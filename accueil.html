@@ -229,10 +229,6 @@ bouton.disabled = !film.video_url;
 if (film.video_url) {
   bouton.onclick = () => ouvrirLecteur(film.video_url);
 }
-
-
-  }
-
   infos.append(titre, categorie, description, boutonFavori, bouton);
   carte.append(image, infos);
 
