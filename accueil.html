@@ -215,8 +215,15 @@ bouton.className = 'watch';
 
 bouton.textContent = film.video_url
   ? (film.categorie === 'adoration'
-      ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
-      : '▶ REGARDER LE FILM')
+  bouton.textContent = film.video_url
+  ? (
+      film.categorie === 'adoration'
+        ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
+        : film.categorie === 'temoignage'
+          ? '▶ REGARDER LE TÉMOIGNAGE'
+          : '▶ REGARDER LE FILM'
+    )
+  : 'VIDÉO BIENTÔT DISPONIBLE';
   : 'VIDÉO BIENTÔT DISPONIBLE';
 
 bouton.disabled = !film.video_url;
