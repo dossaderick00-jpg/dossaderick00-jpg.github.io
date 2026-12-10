@@ -353,7 +353,6 @@ function nomCategorie(categorie) {
   return noms[categorie] || 'FILM';
 }
 
-
 function creerCarte(film) {
   const carte = document.createElement('div');
   carte.className = 'film';
@@ -364,116 +363,6 @@ function creerCarte(film) {
   image.onerror = () => {
     image.style.display = 'none';
   };
-
-  const infos = document.createElement('div');
-  infos.className = 'film-info';
-
-  const titre = document.createElement('h3');
-  titre.textContent = film.titre || 'Sans titre';
-
-  const categorie = document.createElement('small');
-  categorie.textContent = nomCategorie(film.categorie);
-
-  const description = document.createElement('p');
-  description.textContent = film.description || '';
-
-  const boutonFavori = document.createElement('button');
-  boutonFavori.className = 'watch';
-  boutonFavori.style.marginBottom = '8px';
-  boutonFavori.style.background = '#292929';
-  boutonFavori.style.color = '#e5bd55';
-
-  function actualiserBoutonFavori() {
-    boutonFavori.textContent = favoris.includes(film.id)
-      ? '❤️ Retirer des favoris'
-      : '🤍 Ajouter aux favoris';
-  }
-
-  actualiserBoutonFavori();
-
-  boutonFavori.onclick = () => {
-    if (favoris.includes(film.id)) {
-      favoris = favoris.filter(id => id !== film.id);
-    } else {
-      favoris.push(film.id);
-    }
-
-    enregistrerFavoris();
-    actualiserBoutonFavori();
-    afficherFavoris();
-  };
-
-  const bouton = document.createElement('button');
-  bouton.className = 'watch';
-
-  bouton.textContent = film.video_url
-    ? (
-        film.categorie === 'adoration'
-          ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
-          : film.categorie === 'temoignage'
-            ? '▶ REGARDER LE TÉMOIGNAGE'
-            : film.categorie === 'parole'
-              ? '▶ SUIVRE LA PAROLE DE DIEU'
-              : '▶ REGARDER MAINTENANT'
-      )
-    : 'Vidéo bientôt disponible';
-
-  bouton.disabled = !film.video_url;
-
-  if (film.video_url) {
-    bouton.onclick = () => ouvrirLecteur(film.video_url);
-  }
-
-  // BOUTON DE PARTAGE
-  const boutonPartager = document.createElement('button');
-  boutonPartager.className = 'watch';
-  boutonPartager.textContent = '📤 PARTAGER';
-  boutonPartager.style.marginTop = '8px';
-  boutonPartager.style.background = '#e5bd55';
-  boutonPartager.style.color = '#111';
-
-  boutonPartager.onclick = async () => {
-    const lien = 'https://dossaderick00-jpg.github.io/';
-    const texte = 'Découvrez "' + (film.titre || 'notre vidéo') +
-      '" sur EPHPHATHA DRAME : ' + lien;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: film.titre || 'EPHPHATHA DRAME',
-          text: texte,
-          url: lien
-        });
-      } catch (erreur) {
-        if (erreur.name !== 'AbortError') {
-          window.open(
-            'https://wa.me/?text=' + encodeURIComponent(texte),
-            '_blank'
-          );
-        }
-      }
-    } else {
-      window.open(
-        'https://wa.me/?text=' + encodeURIComponent(texte),
-        '_blank'
-      );
-    }
-  };
-
-  infos.append(
-    titre,
-    categorie,
-    description,
-    boutonFavori,
-    bouton,
-    boutonPartager
-  );
-
-  carte.append(image, infos);
-
-  return carte;
-}
-
 
   const infos = document.createElement('div');
   infos.className = 'film-info';
