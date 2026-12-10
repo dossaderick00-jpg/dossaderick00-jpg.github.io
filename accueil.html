@@ -403,15 +403,16 @@ function afficherFilms() {
       'parole'
     );
 
-    if (section) {
+       if (section) {
+      const contientFilms = groupes[categorie].children.length > 0;
+
       section.style.display =
-        categorieActive === 'tous' ||
-        categorieActive === categorie
+        contientFilms &&
+        (categorieActive === 'tous' || categorieActive === categorie)
           ? 'block'
           : 'none';
     }
   });
-
   const message = document.getElementById('message');
 
 message.textContent = nombreTrouve === 0
