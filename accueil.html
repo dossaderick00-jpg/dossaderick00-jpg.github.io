@@ -211,20 +211,6 @@ film.categorie === 'temoignage' ? 'TÉMOIGNAGE DE DÉLIVRANCE' :
     afficherRecents();
   };
 
-
-  ? (
-      film.categorie === 'adoration'
-        ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
-        : film.categorie === 'temoignage'
-          ? '▶ REGARDER LE TÉMOIGNAGE'
-          : '▶ REGARDER LE FILM'
-    )
-  : 'VIDÉO BIENTÔT DISPONIBLE';
-
-bouton.disabled = !film.video_url;
-
-
-
 const bouton = document.createElement('button');
 bouton.className = 'watch';
 
