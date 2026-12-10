@@ -177,8 +177,8 @@ const categorie = document.createElement('small');
 categorie.textContent =
     film.categorie === 'africain' ? 'FILM AFRICAIN' :
     film.categorie === 'biblique' ? 'FILM BIBLIQUE' :
-    film.categorie === 'adoration' ? 'ADORATION ET LOUANGE' : 'SÉRIE';
-
+    film.categorie === 'adoration' ? 'LOUANGE ET ADORATION' :
+    'SÉRIE';
   const description = document.createElement('p');
   description.textContent = film.description || 'Découvrez ce film.';
 
