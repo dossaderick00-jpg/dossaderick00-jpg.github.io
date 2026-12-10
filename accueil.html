@@ -414,9 +414,9 @@ function afficherFilms() {
 
   const message = document.getElementById('message');
 
-  message.textContent = nombreTrouve === 0
+message.textContent = nombreTrouve === 0
     ? 'Aucun film trouvé pour cette recherche.'
-    : nombreTrouve + ' contenu(s) trouvé(s).';
+    : '';
 }
 
 async function chargerFilms() {
