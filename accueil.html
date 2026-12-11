@@ -392,7 +392,7 @@ async function ajouterInteractionsFilm(film, carte, boutonLecture) {
   });
 
   const actualiser = async () => {
-   const likes = await compterInteractions('likes_films', film.id);
+   const likes = await compterInteractions('aime_films', film.id)
     const commentaires = await compterInteractions('commentaires', film.id);
     const vues = await compterInteractions('vues_films', film.id);
 
@@ -403,7 +403,7 @@ async function ajouterInteractionsFilm(film, carte, boutonLecture) {
 
   boutonLike.onclick = async () => {
     const { error } = await supabaseClient
-     .from('likes_films')
+     .from('aime_films')
       .insert({
         film_id: film.id,
         visiteur_id: visiteurEphphatha
