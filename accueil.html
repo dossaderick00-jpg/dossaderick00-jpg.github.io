@@ -675,6 +675,53 @@ message.textContent = nombreTrouve === 0
     : '';
 }
 
+function afficherVedette() {
+  const zone = document.getElementById('film-vedette');
+  zone.innerHTML = '';
+
+  if (tousLesFilms.length === 0) {
+    zone.textContent = 'Aucun film disponible.';
+    return;
+  }
+
+  const film = tousLesFilms[0];
+
+  const image = document.createElement('img');
+  image.src = film.affiche_url || '';
+  image.alt = film.titre || 'Film vedette';
+  image.style.cssText =
+    'width:220px;max-width:100%;height:280px;object-fit:cover;border-radius:8px;';
+
+  image.onerror = () => {
+    image.style.display = 'none';
+  };
+
+  const infos = document.createElement('div');
+  infos.style.cssText = 'max-width:550px;';
+
+  const titre = document.createElement('h2');
+  titre.style.color = '#e5bd55';
+  titre.textContent = film.titre || 'Film vedette';
+
+  const description = document.createElement('p');
+  description.textContent = film.description || '';
+
+  const bouton = document.createElement('button');
+  bouton.className = 'gold-btn';
+  bouton.textContent = film.video_url
+    ? '▶ REGARDER MAINTENANT'
+    : 'Vidéo bientôt disponible';
+
+  bouton.disabled = !film.video_url;
+
+  if (film.video_url) {
+    bouton.onclick = () => ouvrirLecteur(film.video_url);
+  }
+
+  infos.append(titre, description, bouton);
+  zone.append(image, infos);
+}
+
 async function chargerFilms() {
   const message = document.getElementById('message');
   message.textContent = 'Chargement des films...';
