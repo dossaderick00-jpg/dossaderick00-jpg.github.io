@@ -376,6 +376,88 @@ async function compterInteractions(table, filmId) {
 }
 
 
+
+// Créer la carte de chaque film
+function creerCarte(film) {
+  const carte = document.createElement('div');
+  carte.className = 'film';
+
+  const image = document.createElement('img');
+  image.src = film.affiche_url || '';
+  image.alt = film.titre || 'Affiche du film';
+
+  image.onerror = () => {
+    image.style.display = 'none';
+  };
+
+  const infos = document.createElement('div');
+  infos.className = 'film-info';
+
+  const titre = document.createElement('h3');
+  titre.textContent = film.titre || 'Sans titre';
+
+  const categorie = document.createElement('small');
+  categorie.textContent = nomCategorie(film.categorie);
+
+  const description = document.createElement('p');
+  description.textContent = film.description || '';
+
+  const boutonFavori = document.createElement('button');
+  boutonFavori.className = 'watch';
+  boutonFavori.style.marginBottom = '8px';
+  boutonFavori.style.background = '#292929';
+  boutonFavori.style.color = '#e5bd55';
+
+  function actualiserBoutonFavori() {
+    boutonFavori.textContent = favoris.includes(film.id)
+      ? '❤️ Retirer des favoris'
+      : '🤍 Ajouter aux favoris';
+  }
+
+  actualiserBoutonFavori();
+
+  boutonFavori.onclick = () => {
+    if (favoris.includes(film.id)) {
+      favoris = favoris.filter(id => id !== film.id);
+    } else {
+      favoris.push(film.id);
+    }
+
+    enregistrerFavoris();
+    actualiserBoutonFavori();
+    afficherFavoris();
+  };
+
+  const bouton = document.createElement('button');
+  bouton.className = 'watch';
+
+  bouton.textContent = film.video_url
+    ? (
+        film.categorie === 'adoration'
+          ? '▶ ÉCOUTER / REGARDER LA LOUANGE'
+          : film.categorie === 'temoignage'
+            ? '▶ REGARDER LE TÉMOIGNAGE'
+            : film.categorie === 'parole'
+              ? '▶ SUIVRE LA PAROLE DE DIEU'
+              : '▶ REGARDER MAINTENANT'
+      )
+    : 'Vidéo bientôt disponible';
+
+  bouton.disabled = !film.video_url;
+
+  if (film.video_url) {
+    bouton.onclick = () => ouvrirLecteur(film.video_url);
+  }
+
+  infos.append(titre, categorie, description, boutonFavori, bouton);
+  carte.append(image, infos);
+
+  ajouterInteractionsFilm(film, carte, bouton);
+
+  return carte;
+}
+
+
 // Ajouter les boutons sur chaque film
 async function ajouterInteractionsFilm(film, carte, boutonLecture) {
   const zone = document.createElement('div');
@@ -492,12 +574,6 @@ async function ajouterInteractionsFilm(film, carte, boutonLecture) {
   }
 
   await actualiser();
-}
-
-
-
-  infos.append(titre, description, bouton);
-  zone.append(image, infos);
 }
 
 function afficherRecents() {
